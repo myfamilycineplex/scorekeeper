@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="th" data-theme="light" data-seed="iris">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>นับคะแนนเกม — Material You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ease-expressive: cubic-bezier(0.2, 0, 0, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 9999px;
+    }
+
+    /* Seed: Iris (Default Android 17 Expressive Violet-Indigo) */
+    [data-seed="iris"][data-theme="light"] {
+      --bg: #f8f7fc;
+      --surface: #fdfcff;
+      --surface-low: #f3f1fa;
+      --surface-container: #ece9f6;
+      --surface-high: #e5e1f1;
+      --ink: #1b1b22;
+      --muted: #5d5b6b;
+      --outline: #c8c4d6;
+      --outline-variant: #e1dde9;
+      --primary: #5b4bdb;
+      --on-primary: #ffffff;
+      --primary-container: #e3dfff;
+      --on-primary-container: #190964;
+      --secondary-container: #e5e0f4;
+      --on-secondary-container: #201c33;
+      --tertiary-container: #ffd8e8;
+      --on-tertiary-container: #380b23;
+      --danger: #ba1a1a;
+      --danger-container: #ffdad6;
+      --on-danger-container: #410002;
+    }
+    [data-seed="iris"][data-theme="dark"] {
+      --bg: #121218;
+      --surface: #181820;
+      --surface-low: #1d1d26;
+      --surface-container: #24232f;
+      --surface-high: #2e2d3b;
+      --ink: #e8e6f2;
+      --muted: #a6a3b8;
+      --outline: #494658;
+      --outline-variant: #32303e;
+      --primary: #c6bfff;
+      --on-primary: #291892;
+      --primary-container: #4131b8;
+      --on-primary-container: #e3dfff;
+      --secondary-container: #343048;
+      --on-secondary-container: #e5e0f4;
+      --tertiary-container: #5b2843;
+      --on-tertiary-container: #ffd8e8;
+      --danger: #ffb4ab;
+      --danger-container: #690005;
+      --on-danger-container: #ffdad6;
+    }
+
+    /* Seed: Teal */
+    [data-seed="teal"][data-theme="light"] {
+      --bg: #f4faf8;
+      --surface: #fafdfb;
+      --surface-low: #edf6f3;
+      --surface-container: #e4f0ec;
+      --surface-high: #dbe9e4;
+      --ink: #161d1b;
+      --muted: #50615c;
+      --outline: #b9cbc5;
+      --outline-variant: #d7e5e0;
+      --primary: #006b5c;
+      --on-primary: #ffffff;
+      --primary-container: #9ef2df;
+      --on-primary-container: #00201a;
+      --secondary-container: #d3e8e1;
+      --on-secondary-container: #0f241f;
+      --tertiary-container: #cfe5ff;
+      --on-tertiary-container: #001d35;
+      --danger: #ba1a1a;
+      --danger-container: #ffdad6;
+      --on-danger-container: #410002;
+    }
+    [data-seed="teal"][data-theme="dark"] {
+      --bg: #0f1513;
+      --surface: #151c1a;
+      --surface-low: #19221f;
+      --surface-container: #202a27;
+      --surface-high: #293531;
+      --ink: #e0eae6;
+      --muted: #98aba5;
+      --outline: #3f504a;
+      --outline-variant: #293632;
+      --primary: #82d6c3;
+      --on-primary: #00382f;
+      --primary-container: #005145;
+      --on-primary-container: #9ef2df;
+      --secondary-container: #293c36;
+      --on-secondary-container: #d3e8e1;
+      --tertiary-container: #1f4466;
+      --on-tertiary-container: #cfe5ff;
+      --danger: #ffb4ab;
+      --danger-container: #690005;
+      --on-danger-container: #ffdad6;
+    }
+
+    /* Seed: Coral */
+    [data-seed="coral"][data-theme="light"] {
+      --bg: #fcf7f5;
+      --surface: #fffbfa;
+      --surface-low: #f9efec;
+      --surface-container: #f3e5e1;
+      --surface-high: #ecdcd7;
+      --ink: #221917;
+      --muted: #6c5b57;
+      --outline: #d2bfba;
+      --outline-variant: #eadbd6;
+      --primary: #b8442a;
+      --on-primary: #ffffff;
+      --primary-container: #ffdad2;
+      --on-primary-container: #3d0900;
+      --secondary-container: #f5ddd7;
+      --on-secondary-container: #2d1813;
+      --tertiary-container: #f6e1b8;
+      --on-tertiary-container: #261a00;
+      --danger: #ba1a1a;
+      --danger-container: #ffdad6;
+      --on-danger-container: #410002;
+    }
+    [data-seed="coral"][data-theme="dark"] {
+      --bg: #181210;
+      --surface: #1f1715;
+      --surface-low: #251c19;
+      --surface-container: #2e2320;
+      --surface-high: #382b27;
+      --ink: #f0e1dd;
+      --muted: #b8a39e;
+      --outline: #574540;
+      --outline-variant: #3b2d2a;
+      --primary: #ffb4a3;
+      --on-primary: #631604;
+      --primary-container: #942c15;
+      --on-primary-container: #ffdad2;
+      --secondary-container: #442c27;
+      --on-secondary-container: #f5ddd7;
+      --tertiary-container: #524018;
+      --on-tertiary-container: #f6e1b8;
+      --danger: #ffb4ab;
+      --danger-container: #690005;
+      --on-danger-container: #ffdad6;
+    }
+
+    /* Seed: Cobalt */
+    [data-seed="cobalt"][data-theme="light"] {
+      --bg: #f6f8fd;
+      --surface: #fbfcff;
+      --surface-low: #eff3fb;
+      --surface-container: #e6ecf7;
+      --surface-high: #dce4f3;
+      --ink: #181c23;
+      --muted: #565f70;
+      --outline: #bfc7d9;
+      --outline-variant: #dde2ee;
+      --primary: #2159c5;
+      --on-primary: #ffffff;
+      --primary-container: #d8e2ff;
+      --on-primary-container: #001945;
+      --secondary-container: #dce4f5;
+      --on-secondary-container: #151e30;
+      --tertiary-container: #e8ddff;
+      --on-tertiary-container: #241247;
+      --danger: #ba1a1a;
+      --danger-container: #ffdad6;
+      --on-danger-container: #410002;
+    }
+    [data-seed="cobalt"][data-theme="dark"] {
+      --bg: #101319;
+      --surface: #161a22;
+      --surface-low: #1b202a;
+      --surface-container: #222834;
+      --surface-high: #2b3241;
+      --ink: #e2e6f1;
+      --muted: #9da6ba;
+      --outline: #434b5c;
+      --outline-variant: #2c3342;
+      --primary: #aec6ff;
+      --on-primary: #002d6e;
+      --primary-container: #06419e;
+      --on-primary-container: #d8e2ff;
+      --secondary-container: #2e384b;
+      --on-secondary-container: #dce4f5;
+      --tertiary-container: #402e66;
+      --on-tertiary-container: #e8ddff;
+      --danger: #ffb4ab;
+      --danger-container: #690005;
+      --on-danger-container: #ffdad6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 260ms var(--ease-expressive), color 260ms var(--ease-expressive);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell { padding: 24px 28px 64px; }
+    }
+
+    /* Top App Bar (Material 3 Expressive) */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 4px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 260ms var(--ease-expressive), color 260ms var(--ease-expressive);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Dynamic Color Seed Picker */
+    .seed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .seed-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 180ms var(--ease-spring), border-color 180ms var(--ease-expressive);
+    }
+    .seed-dot:hover { transform: scale(1.12); }
+    .seed-dot:active { transform: scale(0.92); }
+    .seed-dot[aria-pressed="true"] {
+      border-color: var(--ink);
+      transform: scale(1.1);
+    }
+    .seed-dot[data-seed-opt="iris"] { background: #5b4bdb; }
+    .seed-dot[data-seed-opt="teal"] { background: #006b5c; }
+    .seed-dot[data-seed-opt="coral"] { background: #b8442a; }
+    .seed-dot[data-seed-opt="cobalt"] { background: #2159c5; }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      transition: transform 150ms var(--ease-spring), background-color 180ms var(--ease-expressive), color 180ms var(--ease-expressive), opacity 180ms;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.95); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:focus-visible, .icon-btn:focus-visible, .seed-dot:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-tonal {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .btn-tonal:hover:not(:disabled) { filter: brightness(0.96); }
+
+    .btn-danger-tonal {
+      background: var(--danger-container);
+      color: var(--on-danger-container);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 150ms var(--ease-spring), background-color 180ms var(--ease-expressive);
+    }
+    .icon-btn:hover { background: var(--surface-high); }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Game Timer Panel */
+    .timer-panel {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background-color 240ms var(--ease-expressive), border-color 240ms var(--ease-expressive);
+    }
+    .timer-panel.is-finished {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: transparent;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-mode-group {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      gap: 2px;
+    }
+    .timer-mode-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-expressive), color 180ms var(--ease-expressive);
+    }
+    .timer-mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .timer-mode-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .timer-display {
+      font-size: 32px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      min-width: 96px;
+    }
+
+    .timer-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .timer-presets[hidden] { display: none; }
+
+    .preset-chip {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 150ms var(--ease-spring), background-color 160ms, border-color 160ms;
+    }
+    .preset-chip:hover { background: var(--surface-container); }
+    .preset-chip:active { transform: scale(0.93); }
+    .preset-chip[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+    .preset-chip:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    /* Add Player Bar */
+    .add-panel {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      flex: 1 1 220px;
+      position: relative;
+    }
+
+    .m3-input {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      transition: border-color 180ms var(--ease-expressive), background-color 180ms;
+    }
+    .m3-input::placeholder { color: var(--muted); }
+    .m3-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-error {
+      font-size: 13px;
+      color: var(--danger);
+      font-weight: 500;
+      padding-left: 14px;
+      display: none;
+    }
+    .form-error.visible { display: block; }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 24px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .empty-desc {
+      margin: 0;
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Player Grid */
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .player-card {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: background-color 240ms var(--ease-expressive), border-color 240ms var(--ease-expressive), transform 200ms var(--ease-expressive);
+    }
+
+    .player-card.is-leader {
+      background: var(--primary-container);
+      border-color: transparent;
+      color: var(--on-primary-container);
+    }
+    .player-card.is-leader .player-meta {
+      color: var(--on-primary-container);
+      opacity: 0.78;
+    }
+    .player-card.is-leader .avatar {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .player-card.is-leader .remove-btn {
+      color: var(--on-primary-container);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 700;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .remove-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 160ms, transform 150ms var(--ease-spring);
+    }
+    .remove-btn:hover { background: rgba(128, 128, 128, 0.14); }
+    .remove-btn:active { transform: scale(0.9); }
+
+    /* Score Display */
+    .score-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .score-btn-display {
+      font: inherit;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: inherit;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 6px 18px;
+      cursor: pointer;
+      transition: background-color 160ms, border-color 160ms;
+    }
+    .score-btn-display:hover {
+      background: rgba(128, 128, 128, 0.1);
+    }
+    .score-btn-display:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .score-inline-input {
+      width: 150px;
+      text-align: center;
+      font: inherit;
+      font-size: 44px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 4px 10px;
+      outline: none;
+    }
+
+    /* Score Controls */
+    .controls-primary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .step-btn-lg {
+      font: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 150ms var(--ease-spring), filter 160ms;
+      user-select: none;
+    }
+    .step-btn-lg:active { transform: scale(0.94); }
+
+    .step-minus {
+      background: var(--surface-high);
+      color: var(--ink);
+    }
+    .player-card.is-leader .step-minus {
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--on-primary-container);
+    }
+    [data-theme="dark"] .player-card.is-leader .step-minus {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .step-plus {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .controls-quick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .step-btn-sm {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 150ms var(--ease-spring), background-color 160ms;
+      user-select: none;
+    }
+    .step-btn-sm:hover { background: var(--surface-container); }
+    .step-btn-sm:active { transform: scale(0.93); }
+    .player-card.is-leader .step-btn-sm {
+      background: rgba(255, 255, 255, 0.45);
+      border-color: transparent;
+      color: var(--on-primary-container);
+    }
+    [data-theme="dark"] .player-card.is-leader .step-btn-sm {
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    /* Footer Actions */
+    .footer-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Material 3 Dialog */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .dialog-backdrop.open { display: flex; }
+
+    .dialog-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--outline-variant);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .dialog-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .dialog-body {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">นับคะแนนเกม</h1>
+          <p class="brand-subtitle">Material You Scorekeeper</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="seed-group" role="group" aria-label="เลือกโทนสี Material You">
+          <button type="button" class="seed-dot" data-seed-opt="iris" aria-label="โทนสีม่วง Iris" aria-pressed="true"></button>
+          <button type="button" class="seed-dot" data-seed-opt="teal" aria-label="โทนสีเขียว Teal" aria-pressed="false"></button>
+          <button type="button" class="seed-dot" data-seed-opt="coral" aria-label="โทนสีส้ม Coral" aria-pressed="false"></button>
+          <button type="button" class="seed-dot" data-seed-opt="cobalt" aria-label="โทนสีน้ำเงิน Cobalt" aria-pressed="false"></button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-tonal" id="resetScoresBtn" disabled>
+          รีเซ็ตคะแนน
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="timer-panel" id="timerPanel" aria-label="นาฬิกาจับเวลา">
+        <div class="timer-left">
+          <div class="timer-mode-group" role="group" aria-label="โหมดจับเวลา">
+            <button type="button" class="timer-mode-btn" data-timer-mode="stopwatch" aria-pressed="true">จับเวลา</button>
+            <button type="button" class="timer-mode-btn" data-timer-mode="countdown" aria-pressed="false">นับถอยหลัง</button>
+          </div>
+          <div class="timer-display" id="timerDisplay" aria-live="off">00:00</div>
+          <div class="timer-presets" id="timerPresets" hidden>
+            <button type="button" class="preset-chip" data-seconds="30" aria-pressed="false">30 วิ</button>
+            <button type="button" class="preset-chip" data-seconds="60" aria-pressed="true">1 นาที</button>
+            <button type="button" class="preset-chip" data-seconds="120" aria-pressed="false">2 นาที</button>
+            <button type="button" class="preset-chip" data-seconds="300" aria-pressed="false">5 นาที</button>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="btn btn-primary" id="timerToggleBtn">เริ่ม</button>
+          <button type="button" class="icon-btn" id="timerResetBtn" aria-label="รีเซ็ตเวลา" title="รีเซ็ตเวลา">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="add-panel" aria-label="เพิ่มผู้เล่น">
+        <form class="add-form" id="addPlayerForm" novalidate>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="playerNameInput"
+              class="m3-input"
+              placeholder="พิมพ์ชื่อผู้เล่น เช่น ต้น, มายด์..."
+              maxlength="32"
+              autocomplete="off"
+              aria-label="ชื่อผู้เล่น"
+            >
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            เพิ่มผู้เล่น
+          </button>
+        </form>
+        <div class="form-error" id="formError" role="alert"></div>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        <div class="empty-badge" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <line x1="19" y1="8" x2="19" y2="14"/>
+            <line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+        </div>
+        <h2 class="empty-title">ยังไม่มีผู้เล่นในเกม</h2>
+        <p class="empty-desc">เพิ่มชื่อผู้เล่นด้านบนเพื่อเริ่มนับคะแนน แตะที่ตัวเลขคะแนนเพื่อแก้ไขค่าโดยตรงได้ทันที</p>
+      </section>
+
+      <section id="playerGrid" class="player-grid" aria-live="polite" hidden></section>
+
+      <div id="footerActions" class="footer-actions" hidden>
+        <button type="button" class="btn btn-danger-tonal" id="clearAllBtn">ล้างผู้เล่นทั้งหมด</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Material 3 Confirmation Dialog -->
+  <div class="dialog-backdrop" id="confirmDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog-box">
+      <h2 class="dialog-title" id="dialogTitle">ยืนยันการทำรายการ</h2>
+      <p class="dialog-body" id="dialogBody"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-tonal" id="dialogCancel">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="dialogConfirm">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'm3_scorekeeper_v1';
+      const root = document.documentElement;
+
+      let state = {
+        theme: 'light',
+        seed: 'iris',
+        players: []
+      };
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.theme === 'dark' || parsed.theme === 'light') state.theme = parsed.theme;
+            if (['iris', 'teal', 'coral', 'cobalt'].includes(parsed.seed)) state.seed = parsed.seed;
+            if (Array.isArray(parsed.players)) {
+              state.players = parsed.players.filter(p => p && typeof p.name === 'string' && typeof p.score === 'number');
+            }
+          }
+        }
+      } catch (e) { /* ignore storage errors in sandbox */ }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      const addForm = document.getElementById('addPlayerForm');
+      const nameInput = document.getElementById('playerNameInput');
+      const formError = document.getElementById('formError');
+      const emptyState = document.getElementById('emptyState');
+      const playerGrid = document.getElementById('playerGrid');
+      const footerActions = document.getElementById('footerActions');
+      const resetScoresBtn = document.getElementById('resetScoresBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const seedDots = document.querySelectorAll('.seed-dot');
+
+      const confirmDialog = document.getElementById('confirmDialog');
+      const dialogTitle = document.getElementById('dialogTitle');
+      const dialogBody = document.getElementById('dialogBody');
+      const dialogCancel = document.getElementById('dialogCancel');
+      const dialogConfirm = document.getElementById('dialogConfirm');
+      let pendingAction = null;
+
+      function applyTheme() {
+        root.setAttribute('data-theme', state.theme);
+        root.setAttribute('data-seed', state.seed);
+        seedDots.forEach(dot => {
+          dot.setAttribute('aria-pressed', dot.dataset.seedOpt === state.seed ? 'true' : 'false');
+        });
+        if (state.theme === 'dark') {
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+        } else {
+          themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        }
+      }
+
+      function getLeaderIds() {
+        if (state.players.length < 2) return new Set();
+        const maxScore = Math.max(...state.players.map(p => p.score));
+        if (maxScore <= 0) return new Set();
+        const leaders = state.players.filter(p => p.score === maxScore);
+        if (leaders.length === state.players.length) return new Set();
+        return new Set(leaders.map(p => p.id));
+      }
+
+      function render() {
+        const hasPlayers = state.players.length > 0;
+        emptyState.hidden = hasPlayers;
+        playerGrid.hidden = !hasPlayers;
+        footerActions.hidden = !hasPlayers;
+        resetScoresBtn.disabled = !hasPlayers;
+
+        if (!hasPlayers) {
+          playerGrid.innerHTML = '';
+          return;
+        }
+
+        const leaderIds = getLeaderIds();
+        playerGrid.innerHTML = '';
+
+        state.players.forEach(player => {
+          const isLeader = leaderIds.has(player.id);
+          const card = document.createElement('article');
+          card.className = 'player-card' + (isLeader ? ' is-leader' : '');
+
+          const initial = (player.name.trim()[0] || '?').toUpperCase();
+
+          card.innerHTML = `
+            <div class="card-head">
+              <div class="player-info">
+                <div class="avatar" aria-hidden="true">${escapeHtml(initial)}</div>
+                <div style="min-width:0">
+                  <h3 class="player-name" title="${escapeHtml(player.name)}">${escapeHtml(player.name)}</h3>
+                  <span class="player-meta">${isLeader ? 'ผู้นำคะแนน' : 'ผู้เล่น'}</span>
+                </div>
+              </div>
+              <button type="button" class="remove-btn" aria-label="ลบ ${escapeHtml(player.name)}" title="ลบผู้เล่น">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="score-stage">
+              <button type="button" class="score-btn-display" title="แตะเพื่อพิมพ์คะแนนโดยตรง" aria-label="คะแนนของ ${escapeHtml(player.name)} คือ ${player.score}">${player.score}</button>
+            </div>
+            <div class="controls-primary">
+              <button type="button" class="step-btn-lg step-minus" data-delta="-1" aria-label="ลด 1 คะแนน">−1</button>
+              <button type="button" class="step-btn-lg step-plus" data-delta="1" aria-label="เพิ่ม 1 คะแนน">+1</button>
+            </div>
+            <div class="controls-quick">
+              <button type="button" class="step-btn-sm" data-delta="-5">−5</button>
+              <button type="button" class="step-btn-sm" data-delta="5">+5</button>
+              <button type="button" class="step-btn-sm" data-delta="10">+10</button>
+            </div>
+          `;
+
+          card.querySelector('.remove-btn').addEventListener('click', () => {
+            state.players = state.players.filter(p => p.id !== player.id);
+            saveState();
+            render();
+          });
+
+          card.querySelectorAll('[data-delta]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const delta = Number(btn.dataset.delta);
+              player.score += delta;
+              saveState();
+              render();
+            });
+          });
+
+          const scoreBtn = card.querySelector('.score-btn-display');
+          scoreBtn.addEventListener('click', () => {
+            const stage = card.querySelector('.score-stage');
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.className = 'score-inline-input';
+            input.value = String(player.score);
+            stage.innerHTML = '';
+            stage.appendChild(input);
+            input.focus();
+            input.select();
+
+            const commit = () => {
+              const val = parseInt(input.value, 10);
+              if (!Number.isNaN(val)) {
+                player.score = val;
+                saveState();
+              }
+              render();
+            };
+
+            input.addEventListener('blur', commit);
+            input.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') commit();
+              if (e.key === 'Escape') render();
+            });
+          });
+
+          playerGrid.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function showError(msg) {
+        formError.textContent = msg;
+        formError.classList.toggle('visible', Boolean(msg));
+      }
+
+      addForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        if (!name) {
+          showError('กรุณาใส่ชื่อผู้เล่นก่อนเพิ่ม');
+          nameInput.focus();
+          return;
+        }
+        showError('');
+        state.players.push({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name,
+          score: 0
+        });
+        nameInput.value = '';
+        saveState();
+        render();
+        nameInput.focus();
+      });
+
+      nameInput.addEventListener('input', () => {
+        if (formError.classList.contains('visible')) showError('');
+      });
+
+      seedDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          state.seed = dot.dataset.seedOpt;
+          applyTheme();
+          saveState();
+        });
+      });
+
+      themeToggle.addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        applyTheme();
+        saveState();
+      });
+
+      function openDialog(title, body, onConfirm) {
+        dialogTitle.textContent = title;
+        dialogBody.textContent = body;
+        pendingAction = onConfirm;
+        confirmDialog.classList.add('open');
+        dialogConfirm.focus();
+      }
+
+      function closeDialog() {
+        confirmDialog.classList.remove('open');
+        pendingAction = null;
+      }
+
+      dialogCancel.addEventListener('click', closeDialog);
+      confirmDialog.addEventListener('click', (e) => {
+        if (e.target === confirmDialog) closeDialog();
+      });
+      dialogConfirm.addEventListener('click', () => {
+        if (pendingAction) pendingAction();
+        closeDialog();
+      });
+
+      resetScoresBtn.addEventListener('click', () => {
+        openDialog(
+          'รีเซ็ตคะแนนทั้งหมด?',
+          'คะแนนของผู้เล่นทุกคนจะถูกตั้งค่ากลับเป็น 0 เพื่อเริ่มรอบใหม่',
+          () => {
+            state.players.forEach(p => { p.score = 0; });
+            saveState();
+            render();
+          }
+        );
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        openDialog(
+          'ล้างรายชื่อผู้เล่นทั้งหมด?',
+          'ผู้เล่นและคะแนนทั้งหมดในหน้านี้จะถูกลบออก',
+          () => {
+            state.players = [];
+            saveState();
+            render();
+          }
+        );
+      });
+
+      /* Game Timer */
+      const timerPanel = document.getElementById('timerPanel');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerPresets = document.getElementById('timerPresets');
+      const timerToggleBtn = document.getElementById('timerToggleBtn');
+      const timerResetBtn = document.getElementById('timerResetBtn');
+      const timerModeBtns = document.querySelectorAll('.timer-mode-btn');
+      const presetChips = document.querySelectorAll('.preset-chip');
+
+      let timerMode = 'stopwatch';
+      let countdownBaseSeconds = 60;
+      let timerSeconds = 0;
+      let timerRunning = false;
+      let timerInterval = null;
+      let lastTickAt = 0;
+
+      function formatTime(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [587.33, 880].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.14 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.14);
+            osc.stop(ctx.currentTime + i * 0.14 + 0.36);
+          });
+        } catch (e) {}
+      }
+
+      function renderTimer() {
+        timerDisplay.textContent = formatTime(timerSeconds);
+        const finished = timerMode === 'countdown' && timerSeconds === 0 && !timerRunning;
+        timerPanel.classList.toggle('is-finished', finished);
+        timerPresets.hidden = timerMode !== 'countdown';
+        timerToggleBtn.textContent = timerRunning ? 'พัก' : 'เริ่ม';
+        timerModeBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.timerMode === timerMode ? 'true' : 'false');
+        });
+        presetChips.forEach(chip => {
+          chip.setAttribute('aria-pressed', Number(chip.dataset.seconds) === countdownBaseSeconds ? 'true' : 'false');
+        });
+      }
+
+      function stopTimer() {
+        timerRunning = false;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function resetTimer() {
+        stopTimer();
+        timerSeconds = timerMode === 'countdown' ? countdownBaseSeconds : 0;
+        renderTimer();
+      }
+
+      timerToggleBtn.addEventListener('click', () => {
+        if (timerRunning) {
+          stopTimer();
+          renderTimer();
+          return;
+        }
+        if (timerMode === 'countdown' && timerSeconds <= 0) {
+          timerSeconds = countdownBaseSeconds;
+        }
+        timerRunning = true;
+        lastTickAt = Date.now();
+        timerInterval = setInterval(() => {
+          const now = Date.now();
+          const elapsed = Math.floor((now - lastTickAt) / 1000);
+          if (elapsed < 1) return;
+          lastTickAt += elapsed * 1000;
+          if (timerMode === 'stopwatch') {
+            timerSeconds += elapsed;
+          } else {
+            timerSeconds = Math.max(0, timerSeconds - elapsed);
+            if (timerSeconds === 0) {
+              stopTimer();
+              playChime();
+            }
+          }
+          renderTimer();
+        }, 200);
+        renderTimer();
+      });
+
+      timerResetBtn.addEventListener('click', resetTimer);
+
+      timerModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextMode = btn.dataset.timerMode;
+          if (nextMode === timerMode) return;
+          timerMode = nextMode;
+          resetTimer();
+        });
+      });
+
+      presetChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          countdownBaseSeconds = Number(chip.dataset.seconds);
+          if (timerMode === 'countdown') {
+            resetTimer();
+          } else {
+            renderTimer();
+          }
+        });
+      });
+
+      renderTimer();
+      applyTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>
